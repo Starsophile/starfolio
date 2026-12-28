@@ -1,6 +1,6 @@
 ---
 import Layout from "@/layouts/Layout.astro";
-import { studies } from "@/data/research";
+import ResearchReports from "@/components/ResearchReports.astro";
 import BlogList from "@/components/BlogList";
 import { getCollection } from "astro:content";
 import { paginate } from "@/lib/pagination";
@@ -30,15 +30,7 @@ const posts = paginatedPosts.map((post) => ({
 <Layout title="Research" description="Independent studies of smartphone launches, pricing and retail recommendations in India.">
   <main class="space-y-8">
     <h1 class="text-3xl font-semibold tracking-tight">Smartphone research in India</h1>
-    <div class="divide-y border-y">
-      {studies.map((study) => (
-        <a href={study.href} class="group block py-6 space-y-2">
-          <p class="text-sm text-muted-foreground">{study.label}</p>
-          <h2 class="text-xl font-semibold group-hover:underline underline-offset-4">{study.title} →</h2>
-          <p>{study.finding}</p>
-        </a>
-      ))}
-    </div>
+    <ResearchReports archive />
     {posts.length > 0 && (
       <BlogList
         client:load

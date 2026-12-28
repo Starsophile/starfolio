@@ -1,0 +1,38 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 480 270">
+  <defs>
+    <linearGradient id="sky" x2="1" y2="1">
+      <stop stop-color="#0c2850"/><stop offset=".6" stop-color="#266fd6"/><stop offset="1" stop-color="#a4e1fc"/>
+    </linearGradient>
+    <linearGradient id="metal" x2=".9" y2=".3">
+      <stop stop-color="#548cb1"/><stop offset=".1" stop-color="#efffff"/><stop offset=".4" stop-color="#7390ae"/><stop offset=".75" stop-color="#e2efff"/><stop offset="1" stop-color="#456084"/>
+    </linearGradient>
+    <linearGradient id="blue" x2=".84" y2=".7">
+      <stop stop-color="#0e2034"/><stop offset=".42" stop-color="#324c71"/><stop offset="1" stop-color="#071d39"/>
+    </linearGradient>
+    <linearGradient id="ice" x2=".8" y2="1">
+      <stop stop-color="#f1fbff"/><stop offset=".62" stop-color="#82b3e3"/><stop offset="1" stop-color="#417ed5"/>
+    </linearGradient>
+    <radialGradient id="glass" cx=".37" cy=".32">
+      <stop stop-color="#4a8adb"/><stop offset=".24" stop-color="#1c2a58"/><stop offset=".54" stop-color="#050911"/><stop offset=".94" stop-color="#222b3f"/><stop offset="1" stop-color="#070b13"/>
+    </radialGradient>
+    <g id="lens">
+      <circle cy="4" r="30" fill="#061730" opacity=".55"/>
+      <circle r="29" fill="url(#metal)"/><circle r="26" fill="#090d17"/>
+      <circle r="22" fill="url(#glass)" stroke="#283953"/>
+      <circle r="11" fill="#030718" stroke="#3c4d83"/>
+      <ellipse cx="-4" cy="-5" rx="4" ry="2" fill="#94ccff" opacity=".6"/>
+      <path d="M8 15Q15 11 16 4" stroke="#739aba" fill="none"/>
+    </g>
+    <g id="body">
+      <rect width="264" height="480" rx="37" fill="url(#metal)" stroke="#081f40"/>
+      <rect x="5" y="3" width="255" height="474" rx="34" stroke="#d7eaff" stroke-opacity=".55"/>
+      <use href="#lens" x="47" y="47"/><use href="#lens" x="47" y="116"/><use href="#lens" x="47" y="185"/>
+      <circle cx="100" cy="74" r="9" fill="#fcf2d0" stroke="url(#metal)" stroke-width="3"/>
+      <circle cx="100" cy="74" r="5" fill="#ffe6a4"/>
+    </g>
+  </defs>
+  <rect width="480" height="270" fill="url(#sky)"/>
+  <use href="#body" fill="url(#blue)" transform="translate(18 121) rotate(-27)"/>
+  <use href="#body" fill="url(#ice)" transform="translate(176 101) rotate(-18)"/>
+  <use href="#body" fill="url(#blue)" transform="translate(350 82) rotate(-9)"/>
+</svg>
