@@ -1,0 +1,73 @@
+.glass-dock {
+  --pos: 24%;
+  --active: #004b7a;
+  --divider: #123e6238;
+  align-items: center;
+  gap: clamp(4px, 10vw - 28px, 10px);
+  padding: 10px clamp(8px, 10vw - 24px, 14px);
+  height: auto;
+  border: 0;
+  color: #0b2238;
+  background: radial-gradient(ellipse 18% 13% at var(--pos) 0%, #ffffffbe, transparent),
+    linear-gradient(#e0f4ff80, #edf6ffad 56%, #c6e1f493);
+  backdrop-filter: blur(12px) saturate(145%) brightness(1.1);
+  box-shadow: inset 1px 1px 3px #fff9, inset -1px -1px 3px #5689ac66,
+    0 7px 24px #00274326, 0 1px 3px #0f416135;
+}
+
+.dark .glass-dock {
+  --active: #93e4ff;
+  --divider: #bee1ff30;
+  color: #f6fbff;
+  background: radial-gradient(ellipse 18% 13% at var(--pos) 0%, #bdeaff65, transparent),
+    linear-gradient(#02081736, #03071073 56%, #0209124d);
+  backdrop-filter: blur(9px) saturate(165%) brightness(.68);
+  box-shadow: inset 1px 1px 3px #8fbfeb35, inset -1px -1px 3px #779ebd45,
+    inset 0 -4px 6px #0004, 0 7px 24px #0007, 0 1px 3px #0007;
+}
+
+/* Keep the moving reflections confined to the rim. */
+.glass-dock::before, .glass-dock::after, .glass-control::before {
+  content: "";
+  pointer-events: none;
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  padding: 1px;
+  background: radial-gradient(ellipse 18% 25% at var(--pos) 0%, #d7f7ff, transparent),
+    linear-gradient(155deg, #50729233, #c9f4ffbb 9%, #427d9c44 21%, #0e293522 43%, #45738433 68%, #94eaffb0 91%, #4581bd55);
+  mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
+  mask-composite: exclude;
+}
+
+.glass-dock::after {
+  inset: 2px;
+  padding: 1.5px;
+  background: linear-gradient(129deg, transparent 2%, #a9e8ff76 6%, transparent 12%, transparent 84%, #6ad7fd85 95%, transparent),
+    radial-gradient(ellipse 18% 25% at calc(100% - var(--pos)) 100%, #6edfff88, transparent);
+}
+
+.glass-control::before { opacity: 0; }
+.dark .glass-dock svg { filter: drop-shadow(0 1px 2px #000a); }
+.glass-dock .dock-divider { height: 20px; width: 1px; background: var(--divider); }
+
+.glass-dock [aria-current] .glass-control,
+.glass-control:hover, .glass-control:focus-within {
+  color: var(--active);
+  background: radial-gradient(ellipse 70% 36% at 50% 110%, #3bdfff72, transparent),
+    linear-gradient(145deg, #5fcaff26, #026ef624);
+  box-shadow: inset 0 1px 4px #83dbff44, inset 0 -1px 3px #00baff55, 0 2px 8px #00132640;
+}
+.glass-dock [aria-current] .glass-control::before,
+.glass-control:hover::before, .glass-control:focus-within::before { opacity: .94; }
+
+@media (prefers-reduced-motion: no-preference) and (hover: hover) {
+  .glass-control { transition: translate .32s ease, box-shadow .3s; }
+  .glass-control::before { transition: opacity .3s; }
+  .glass-control:hover { translate: 0 -2px; }
+}
+
+@supports not (backdrop-filter: blur(1px)) {
+  .glass-dock { background: #e5f3fc; }
+  .dark .glass-dock { background: #101c28; }
+}
