@@ -7,11 +7,11 @@ const email = "contact@rishidecodes.me";
 export const DATA = {
   name: "Rishi Parmar",
   url: CONFIG.site.url,
-  description: "Independent smartphone market research by Rishi Parmar — exploring consumer demand, competitive dynamics, and product strategy.",
+  description: "Independent research on India's smartphone market: portfolio strategy, pricing, cameras and supply chain, by Rishi Parmar.",
   ogImage: "/og_image.png",
   navbar: [
     { href: "/", icon: House, label: "Home" },
-    { href: "/#research", icon: Library, label: "Research" },
+    { href: "/blog", icon: Library, label: "Research" },
   ],
   contact: {
     email,
@@ -25,7 +25,7 @@ export const DATA = {
       },
       LinkedIn: {
         name: "LinkedIn",
-        url: "https://www.linkedin.com/in/rishiparmar01/",
+        url: "https://www.linkedin.com/in/rishiparmar01",
         icon: Icons.linkedin,
         navbar: true,
       },

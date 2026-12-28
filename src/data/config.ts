@@ -3,7 +3,7 @@ export const CONFIG = {
   // Site Settings
   // ---------------------------------------------------------------------------
   site: {
-    url: import.meta.env.PUBLIC_SITE_URL || "https://starsophile.pages.dev",
+    url: "https://rishidecodes.me",
     locale: "en_US",
   },
 

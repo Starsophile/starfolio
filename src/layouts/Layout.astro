@@ -104,7 +104,8 @@ const { baseFontSize } = CONFIG.typography;
     ></style>
 
     <!-- Favicon -->
-    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg?v=rp1" />
+    <link rel="icon" type="image/x-icon" sizes="16x16 32x32" href="/favicon.ico?v=rp1" />
 
     <!-- Primary meta -->
     <title>{pageTitle}</title>
@@ -129,6 +130,7 @@ const { baseFontSize } = CONFIG.typography;
 
     <!-- Twitter -->
     <meta name="twitter:card" content={CONFIG.seo.twitterCard} />
+    <meta name="twitter:url" content={canonicalURL} />
     <meta name="twitter:title" content={pageTitle} />
     <meta name="twitter:description" content={description} />
     <meta name="twitter:image" content={ogImage} />

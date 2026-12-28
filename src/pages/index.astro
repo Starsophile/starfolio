@@ -1,56 +1,43 @@
 ---
 export const prerender = true;
-import { studyTitle, studyPath } from "@/data/launch-study";
 import Layout from "@/layouts/Layout.astro";
 import { DATA } from "@/data/resume";
-import { getCollection } from "astro:content";
+import { studies } from "@/data/research";
 
-const notes = (await getCollection("blog"))
-  .sort((a, b) => b.data.publishedAt.localeCompare(a.data.publishedAt) || a.id.localeCompare(b.id))
-  .slice(0, 3);
+const { LinkedIn, Email } = DATA.contact.social;
 ---
-<Layout title="Independent consumer tech market research">
+<Layout title="Smartphone market research in India">
   <main class="space-y-12">
-    <header class="grid grid-cols-[1fr_auto] items-center gap-x-4 gap-y-3 sm:gap-x-8">
-      <h1 class="text-4xl sm:text-5xl font-semibold tracking-tighter">Hi, I'm Rishi</h1>
-      <img
-        src="/rishi-parmar.webp"
-        alt="Rishi Parmar"
-        width="128"
-        height="128"
-        class="col-start-2 row-start-1 size-16 rounded-full object-cover shadow-lg ring-4 ring-muted sm:row-span-2 sm:size-32"
-      />
-      <p class="col-span-2 text-lg leading-relaxed text-muted-foreground sm:col-span-1 sm:text-xl">{DATA.description}</p>
-    </header>
-    <section id="research" class="scroll-mt-8">
-      <a href="/research/samsung-india" class="block rounded-2xl border border-teal-700/50 bg-teal-500/5 p-6 sm:p-8 space-y-5 hover:border-teal-500">
-        <p class="text-xs font-semibold uppercase tracking-widest text-teal-800 dark:text-teal-300">Flagship study · India</p>
-        <h2 class="text-3xl font-semibold tracking-tight">Why Samsung came up second at the store counter</h2>
-        <p>Across four retail formats in Vadodara, promoters brought up Vivo first. Samsung entered the conversation when I asked for it by name. What could a clearer mid-range lineup change?</p>
-        <span class="inline-block font-semibold underline underline-offset-4">Read the case study →</span>
-      </a>
-      <a href={studyPath} class="mt-6 block rounded-2xl border border-sky-700/50 bg-sky-500/5 p-6 sm:p-8 space-y-5 hover:border-sky-500">
-        <p class="text-xs font-semibold uppercase tracking-widest text-sky-800 dark:text-sky-300">Launch tracker · 2025–2026</p>
-        <h2 class="text-3xl font-semibold tracking-tight">{studyTitle}</h2>
-        <p>I tracked 328 smartphone launches across nine brands. With 164 launches in each period, what changed for buyers shopping below ₹25,000?</p>
-        <span class="inline-block font-semibold underline underline-offset-4">Explore the launch data →</span>
-      </a>
-    </section>
-    {notes.length > 0 && <section>
-      <div class="flex items-baseline justify-between gap-3 border-b pb-3">
-        <h2 class="text-xl font-semibold">Research notes</h2>
-        <a href="/blog" class="text-sm underline underline-offset-4">View all →</a>
+    <header class="space-y-4 sm:space-y-5">
+      <div class="flex items-center justify-between gap-4">
+        <p class="text-xl font-semibold tracking-tight">{DATA.name}</p>
+        <img src="/rishi-parmar.webp" alt="" width="96" height="96"
+          class="size-16 sm:size-24 rounded-full object-cover shadow-lg ring-4 ring-muted" />
       </div>
-      {notes.map(({ id, data }, index) => (
-        <a href={`/blog/${id}`} class="group flex gap-4 py-6 border-b">
-          <span class="font-mono text-sm pt-1 text-teal-700 dark:text-teal-300">0{index + 1}</span>
-          <div>
-            <h3 class="font-semibold text-lg group-hover:underline underline-offset-4">{data.title}</h3>
-            <p class="mt-2 text-muted-foreground">{data.summary}</p>
-          </div>
+      <h1 class="text-[1.6rem] leading-tight sm:text-5xl font-semibold tracking-tight text-balance">
+        I research why smartphone brands in India launch, price and position the way they do.
+      </h1>
+      <p class="text-[0.94rem] leading-normal sm:text-base sm:leading-relaxed text-muted-foreground">Second-year CSE student working towards product management in consumer electronics. My independent work covers Samsung's mid-range portfolio and two years of smartphone launches in India.</p>
+      <div class="grid grid-cols-2 gap-2 sm:flex text-sm font-medium">
+        <a class="col-span-2 rounded-full bg-primary text-primary-foreground hover:opacity-85" href="/blog">Read my research</a>
+        <a class="rounded-full border hover:bg-muted" href={LinkedIn.url}>LinkedIn</a>
+        <a class="rounded-full border hover:bg-muted" href={Email.url}>Email</a>
+      </div>
+    </header>
+    <section id="research" class="space-y-4 scroll-mt-8">
+      <h2 class="text-xl font-semibold">Selected research</h2>
+      {studies.map((study, index) => (
+        <a href={study.href} class:list={[
+          "block rounded-2xl border p-5 sm:p-7 space-y-3",
+          index === 0 ? "border-teal-700/50 bg-teal-500/5 hover:border-teal-500" : "border-sky-700/50 bg-sky-500/5 hover:border-sky-500",
+        ]}>
+          <p class:list={["text-xs font-semibold uppercase tracking-widest", index === 0 ? "text-teal-800 dark:text-teal-300" : "text-sky-800 dark:text-sky-300"]}>{study.label}</p>
+          <h3 class="text-2xl font-semibold tracking-tight">{study.question}</h3>
+          <p>{study.finding}</p>
+          <span class="inline-block text-sm font-semibold underline underline-offset-4">Read the study →</span>
         </a>
       ))}
-    </section>}
+    </section>
     <section class="space-y-3">
       <h2 class="text-xl font-semibold">How I approach a market question</h2>
       <p>I start with the choices a buyer actually has, including keeping what they own. I compare costs over time, look for competing explanations and spell out what evidence would change my view.</p>
@@ -66,3 +53,12 @@ const notes = (await getCollection("blog"))
     </footer>
   </main>
 </Layout>
+
+<style>
+  header a {
+    display: grid;
+    place-items: center;
+    min-height: 44px;
+    padding: .6rem 1rem;
+  }
+</style>
