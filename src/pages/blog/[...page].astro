@@ -3,23 +3,22 @@ import Layout from "@/layouts/Layout.astro";
 import { studies } from "@/data/research";
 import BlogList from "@/components/BlogList";
 import { getCollection } from "astro:content";
-import { paginate, normalizePage } from "@/lib/pagination";
+import { paginate } from "@/lib/pagination";
 
-const PAGE_SIZE = 5;
+export async function getStaticPaths() {
+  const pageSize = 5;
+  const posts = (await getCollection("blog")).sort((a, b) =>
+    b.data.publishedAt.localeCompare(a.data.publishedAt)
+  );
+  // Keep /blog available for the research studies even without MDX posts.
+  const pages = Math.max(1, Math.ceil(posts.length / pageSize));
+  return Array.from({ length: pages }, (_, index) => ({
+    params: { page: index ? `page/${index + 1}` : undefined },
+    props: paginate(posts, { page: index + 1, pageSize }),
+  }));
+}
 
-const allPosts = await getCollection("blog");
-const sortedPosts = [...allPosts].sort((a, b) => {
-  if (new Date(a.data.publishedAt) > new Date(b.data.publishedAt)) return -1;
-  return 1;
-});
-
-const pageParam = Astro.url.searchParams.get("page") ?? undefined;
-const totalPages = Math.ceil(sortedPosts.length / PAGE_SIZE);
-const currentPage = normalizePage(pageParam, totalPages);
-const { items: paginatedPosts, pagination } = paginate(sortedPosts, {
-  page: currentPage,
-  pageSize: PAGE_SIZE,
-});
+const { items: paginatedPosts, pagination } = Astro.props;
 
 const posts = paginatedPosts.map((post) => ({
   id: post.id,
@@ -44,9 +43,9 @@ const posts = paginatedPosts.map((post) => ({
       <BlogList
         client:load
         posts={posts}
-        allPostsCount={sortedPosts.length}
+        allPostsCount={pagination.totalItems}
         pagination={pagination}
-        pageSize={PAGE_SIZE}
+        pageSize={pagination.pageSize}
       />
     )}
   </main>
