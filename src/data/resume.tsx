@@ -11,7 +11,7 @@ export const DATA = {
   ogImage: "/og_image.png",
   navbar: [
     { href: "/", icon: House, label: "Home" },
-    { href: "/blog", icon: Library, label: "Research" },
+    { href: "/mywork", icon: Library, label: "My Work" },
   ],
   contact: {
     email,

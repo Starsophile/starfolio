@@ -4,7 +4,6 @@ import Layout from "@/layouts/Layout.astro";
 import { DATA } from "@/data/resume";
 import ResearchReports from "@/components/ResearchReports.astro";
 
-const { LinkedIn, Email } = DATA.contact.social;
 ---
 <Layout title="Smartphone market research in India">
   <main class="space-y-12">
@@ -18,16 +17,11 @@ const { LinkedIn, Email } = DATA.contact.social;
         I research why smartphone brands in India launch, price and position the way they do.
       </h1>
       <p class="text-[0.94rem] leading-normal sm:text-base sm:leading-relaxed text-muted-foreground">Second-year CSE student working towards product management in consumer electronics. My independent work covers Samsung's mid-range portfolio and two years of smartphone launches in India.</p>
-      <div class="grid grid-cols-2 gap-2 sm:flex text-sm font-medium">
-        <a class="col-span-2 rounded-full bg-primary text-primary-foreground hover:opacity-85" href="/blog">Read my research</a>
-        <a class="rounded-full border hover:bg-muted" href={LinkedIn.url}>LinkedIn</a>
-        <a class="rounded-full border hover:bg-muted" href={Email.url}>Email</a>
-      </div>
     </header>
     <section id="research" class="space-y-5 scroll-mt-8">
       <div class="flex items-baseline justify-between gap-3 border-t pt-5">
         <h2 class="text-2xl font-semibold tracking-tight">Selected research</h2>
-        <a href="/blog" class="text-sm hover:underline underline-offset-4">View all →</a>
+        <a href="/mywork" class="text-sm hover:underline underline-offset-4">View all →</a>
       </div>
       <ResearchReports />
     </section>
@@ -46,12 +40,3 @@ const { LinkedIn, Email } = DATA.contact.social;
     </footer>
   </main>
 </Layout>
-
-<style>
-  header a {
-    display: grid;
-    place-items: center;
-    min-height: 44px;
-    padding: .6rem 1rem;
-  }
-</style>

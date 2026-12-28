@@ -3,13 +3,13 @@ import { studyPath, studyTitle } from "./launch-study";
 export const studies = [
   {
     href: "/research/samsung-india",
-    title: "Samsung India’s mid-range portfolio",
-    label: "Field study",
-    scope: "Vadodara",
-    question: "How can Samsung earn the first recommendation?",
-    finding: "Across four retail formats, promoters suggested Vivo first. Samsung came up only when I asked for it by name.",
+    title: "Samsung India’s mid-range product and portfolio strategy",
+    label: "Portfolio strategy",
+    scope: "India",
+    question: "How should Samsung differentiate its A, F and M series?",
+    finding: "I propose eight models across three series, with distinct reasons to buy in stores and online. The first test is whether Samsung wins more buyers at ₹28,000.",
     cover: "phones",
-    action: "Read field study",
+    action: "Read strategy case",
   },
   {
     href: studyPath,

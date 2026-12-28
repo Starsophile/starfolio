@@ -10,7 +10,7 @@ export async function getStaticPaths() {
   const posts = (await getCollection("blog")).sort((a, b) =>
     b.data.publishedAt.localeCompare(a.data.publishedAt)
   );
-  // Keep /blog available for the research studies even without MDX posts.
+  // Keep /mywork available for the research studies even without MDX posts.
   const pages = Math.max(1, Math.ceil(posts.length / pageSize));
   return Array.from({ length: pages }, (_, index) => ({
     params: { page: index ? `page/${index + 1}` : undefined },
@@ -27,9 +27,9 @@ const posts = paginatedPosts.map((post) => ({
 }));
 ---
 
-<Layout title="Research" description="Independent studies of smartphone launches, pricing and retail recommendations in India.">
+<Layout title="My Work" description="Independent studies of smartphone launches, pricing and retail recommendations in India.">
   <main class="space-y-8">
-    <h1 class="text-3xl font-semibold tracking-tight">Smartphone research in India</h1>
+    <h1 class="text-3xl font-semibold tracking-tight">My Work</h1>
     <ResearchReports archive />
     {posts.length > 0 && (
       <BlogList

@@ -14,29 +14,45 @@ const lineup = [
   ["M27", "Store", "₹32,999–35,999", "Battery endurance"],
 ];
 ---
-<Layout title="Rethinking Samsung India’s mid-range phones" description="Rishi Parmar’s independent field study of smartphone recommendations in Vadodara and a proposed eight-model portfolio for Samsung India.">
+<Layout title="Samsung India’s mid-range product and portfolio strategy" description="An independent proposal for eight Galaxy models across the A, F and M series, with channel choices, pricing trade-offs and a retail pilot in India.">
   <main class="space-y-10">
-    <a class="text-sm underline underline-offset-4" href="/#research">← Rishi Parmar</a>
+    <a class="text-sm underline underline-offset-4" href="/#research">← Selected research</a>
     <header class="space-y-4">
-      <p class="text-xs uppercase tracking-widest font-semibold text-teal-800 dark:text-teal-300">Independent field study · Vadodara, India</p>
-      <h1 class="text-3xl min-[400px]:text-4xl sm:text-5xl font-semibold tracking-tight [overflow-wrap:anywhere]">How could Samsung earn the first recommendation?</h1>
-      <p class="text-muted-foreground">By {DATA.name} · Consumer technology</p>
-      <p class="text-lg">At every store I visited across four retail formats, promoters volunteered Vivo. Samsung came up only when I asked for it. That left me with two questions. Could a salesperson explain which Galaxy to buy in thirty seconds? And would they have a reason to try?</p>
+      <p class="accent">Product &amp; portfolio strategy · India</p>
+      <h1 class="text-3xl sm:text-5xl font-semibold tracking-tight">Rethinking Samsung India’s mid-range Galaxy lineup</h1>
+      <p class="text-sm text-muted-foreground">By {DATA.name} · Independent strategy proposal</p>
+      <p class="text-lg">At ₹28,000, what should make a shopper choose one Galaxy over another? I’d give the A series the strongest in-store experience, build the F series around online comparisons and reserve the M series for buyers who put battery life first.</p>
+      <div class="border-l-2 border-teal-500 pl-5">
+        <strong>My recommendation</strong>
+        <p>Pilot the A27 Elite and F27 Pro together before committing to all eight models. Expand only if the pair wins additional buyers and improves total contribution after discounts and selling costs.</p>
+      </div>
     </header>
+
     <section>
-      <h2>Who makes the shortlist?</h2>
-      <p>In open-ended conversations around Vadodara, one pattern stood out among family buyers. A younger relative might shortlist phones online, while the person paying wanted to hold the device and negotiate in a shop. The promoter could still change the decision after the family had done its research.</p>
-      <p>I compared those conversations with Samsung’s A, M and F ranges. Similar phones at overlapping prices left me asking what a promoter could point to that would make one model the obvious choice.</p>
+      <p class="accent">01 / Problem statement</p>
+      <h2>Similar phones compete for the same buyer</h2>
+      <p>My review of the A, F and M series found similar hardware at overlapping prices. When two phones serve the same need, a discount on one can draw a sale away from the other. Samsung pays for the promotion and may gain no new customer.</p>
+      <p>In conversations around Vadodara, buyers described how a younger relative might shortlist phones online before the family negotiated in a shop. A confusing change of model names between those two steps gives the salesperson room to redirect the purchase.</p>
+      <p>Across four store formats I visited, promoters suggested Vivo first. Samsung came up only when I asked for it. Those visits raised a question about the lineup, but they couldn’t establish why promoters preferred Vivo or how common that pattern is across India.</p>
     </section>
-    <section class="border-l-2 border-teal-500 pl-5">
-      <h2>Where I changed my mind</h2>
-      <p>I initially suspected Vivo paid more per sale. A conversation with an industry contact challenged that assumption. A phone that sells faster can earn a promoter more over a month even if each sale pays less.</p>
-      <p>I couldn’t verify commission schedules or store-level sales volumes. Sales speed remains a hypothesis, and I left exact incentive payouts out of the recommendation.</p>
-    </section>
+
     <section>
-      <h2>Two ways to sell a ₹28,000 phone</h2>
-      <p>At ₹28,000, a shopper could fall within both the proposed A27 Elite and F27 Pro price bands. In a store, I’d put the Elite in their hand and let them judge the finish. Online, I’d give the Pro a listing built around performance comparisons.</p>
-      <p>That split gives each channel a distinct pitch. It also creates a risk. Buyers who research online and purchase in a shop could still struggle to compare models, especially where two names share hardware.</p>
+      <p class="accent">02 / Portfolio strategy</p>
+      <h2>Give each series a distinct buying decision</h2>
+      <dl class="divide-y border-y">
+        <div>
+          <dt>A series · In-store upgrades</dt>
+          <dd>Give family buyers a clear progression from a first smartphone to an everyday upgrade and then a premium finish. Store staff can demonstrate the camera and hand over the phone so the buyer can judge the extra cost.</dd>
+        </div>
+        <div>
+          <dt>F series · Online value</dt>
+          <dd>Lead with an affordable AMOLED display at ₹13,999–15,999 and sustained performance at ₹26,999–29,999. Both give shoppers a specific feature to compare with competing listings.</dd>
+        </div>
+        <div>
+          <dt>M series · Endurance in stores</dt>
+          <dd>Start with one model for heavy users. Pair a proposed 6,500 mAh battery with improved cooling. Use repeatable battery tests to demonstrate the benefit before asking buyers to pay over ₹32,000.</dd>
+        </div>
+      </dl>
       <figure class="rounded-xl border p-4 sm:p-6">
         <figcaption class="font-semibold mb-3">Proposed Samsung India lineup</figcaption>
         {lineup.map(([name, channel, price, role]) => (
@@ -48,21 +64,69 @@ const lineup = [
         ))}
         <p class="text-xs text-muted-foreground">Concept models and indicative retail prices in INR. Samsung has not endorsed this proposal.</p>
       </figure>
+
+      <p><strong>Why keep eight names?</strong> The A27 Lite and F27 Lite share a proposed hardware design, as do the A27 and F27S. Reuse could reduce engineering work, but different names can recreate the original confusion. I’d publish a side-by-side comparison and drop the extra name if buyers still struggle to match the phones.</p>
     </section>
+
     <section>
-      <h2>How I’d test the recommendation</h2>
-      <p>I’d start with comparable stores carrying the same phones at the same prices. Give one group a short guide matching each phone to a buyer need. Keep the other group’s usual sales process. Use the same shopper brief in both groups and record which brand comes up first.</p>
-      <p>Then compare conversion and units sold per store, checking stock availability and promotions. If Samsung comes up more often but sales stay flat, I’d revisit the offer before expanding the range. If recommendations barely move, I’d investigate promoter earnings and sales speed directly.</p>
-      <p>For a wider rollout, I’d stagger the everyday models ahead of the festive premium range and recheck memory costs before committing to the entry price.</p>
+      <p class="accent">03 / Product decision</p>
+      <h2>One ₹28,000 budget, two product briefs</h2>
+      <p>The price overlap is deliberate. The test is whether different priorities can justify two products at the same price.</p>
+      <div class="grid gap-4 sm:grid-cols-2">
+        <div class="rounded-xl border p-5">
+          <h3>A27 Elite · In store</h3>
+          <p>Prioritise a glass back, camera quality and a 120 Hz AMOLED display. Let shoppers take the same indoor photo on the base A27 and the Elite, then compare both screens and finishes.</p>
+        </div>
+        <div class="rounded-xl border p-5">
+          <h3>F27 Pro · Online</h3>
+          <p>Prioritise chipset performance and software support. Show sustained gaming performance and heat under load alongside iQOO and POCO alternatives at the same price.</p>
+        </div>
+      </div>
+      <p>A price cut across both models would leave the choice just as difficult. A single model across both channels would simplify inventory. I’d favour that simpler option if buyers see little difference between the two briefs.</p>
+    </section>
+
+    <section>
+      <p class="accent">04 / Risk factors</p>
+      <h2>Where the strategy could fail</h2>
+      <dl class="divide-y border-y">
+        <div>
+          <dt>Sales shift between Galaxy models</dt>
+          <dd>Online offers could undercut stores. Track effective prices after exchange offers and bank discounts. If F27 Pro gains mirror lost A-series sales, pause expansion and review the overlap.</dd>
+        </div>
+        <div>
+          <dt>Promoters still lead with Vivo</dt>
+          <dd>An industry conversation challenged my assumption that commission per sale explained the preference. Faster sales could generate higher monthly earnings. Compare units sold and verified payouts before recommending incentive changes.</dd>
+        </div>
+        <div>
+          <dt>Entry prices become uneconomic</dt>
+          <dd>The two Lite models share exposure to memory costs. Recalculate contribution using supplier quotes and retailer terms. If the F27 also loses its AMOLED display to cost cuts, revisit its price or delay it. The screen is its main selling point.</dd>
+        </div>
+        <div>
+          <dt>Performance claims fall short</dt>
+          <dd>The proposed MediaTek chips depend on driver support and One UI optimisation. Require thermal, battery and update-support checks before committing to the F27 Pro or M27 launch.</dd>
+        </div>
+      </dl>
+    </section>
+
+    <section>
+      <p class="accent">05 / Validation plan</p>
+      <h2>How I’d decide whether to scale</h2>
+      <p><strong>Test the pitch first.</strong> Give matched groups of stores the same existing phones and prices. Train one group to explain the range by buyer need. Use a consistent shopper brief to measure first recommendations and conversion. This isolates the effect of a clearer pitch.</p>
+      <p><strong>Then test the lineup.</strong> Pilot both proposed models in selected markets and retain the current range in comparable markets. Track online orders by delivery area alongside store sales. Compare changes from each market’s baseline, accounting for promotions and stock shortages.</p>
+      <p><strong>Decision rule.</strong> Expand if total Galaxy sales and contribution across both channels improve relative to the comparison markets. If sales rise only with deeper discounts, revisit pricing. If the two models mainly trade buyers, consolidate them.</p>
     </section>
     <footer class="border-t pt-6 space-y-4 text-sm">
-      <p class="text-muted-foreground">Based on my eight-chapter Samsung India Mid-Range Portfolio Revamp. The small local interview sample and store observations support exploratory conclusions only. The proposed pilot has yet to run. This work is independent of Samsung.</p>
-      <a href={DATA.contact.social.LinkedIn.url} class="inline-block underline underline-offset-4">Discuss the research on LinkedIn ↗</a>
+      <p class="text-muted-foreground">Based on my eight-chapter Samsung India Mid-Range Portfolio Revamp, local qualitative interviews, store visits in Vadodara and an industry conversation. Samsung has no affiliation with this independent study. I had no access to internal sales or margin data. The proposed pilots have yet to run.</p>
+      <a href={DATA.contact.social.LinkedIn.url} class="inline-block underline underline-offset-4">Discuss the strategy on LinkedIn ↗</a>
     </footer>
   </main>
 </Layout>
 <style>
   section > * + * { margin-top: 1rem; }
   h2 { font-size: 1.45rem; line-height: 1.2; font-weight: 600; letter-spacing: -.025em; }
-  p { line-height: 1.65; }
+  .accent { color: var(--color-teal-800); font-size: .74rem; text-transform: uppercase; letter-spacing: .11em; font-weight: 600; }
+  :global(.dark) .accent { color: var(--color-teal-300); }
+  dl div { padding-block: 1rem; }
+  dt, h3 { font-weight: 600; margin-bottom: .35rem; }
+  p, dd { line-height: 1.6; }
 </style>

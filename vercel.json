@@ -1,6 +1,7 @@
 {
   "$schema": "https://openapi.vercel.sh/vercel.json",
   "framework": "astro",
-  "buildCommand": "npm run build && test -s dist/index.html && test -s dist/blog/index.html",
+  "redirects": [{ "source": "/blog/:path*", "destination": "/mywork/:path*", "permanent": true }],
+  "buildCommand": "npm run build && test -s dist/index.html && test -s dist/mywork/index.html",
   "outputDirectory": "dist"
 }
