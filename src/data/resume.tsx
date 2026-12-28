@@ -1,18 +1,22 @@
 import { Icons } from "@/components/icons";
-import { House, Library } from "lucide-react";
+import { House, Library, Mail } from "lucide-react";
 import { CONFIG } from "./config";
+
+const email = "contact@rishidecodes.me";
 
 export const DATA = {
   name: "Rishi Parmar",
   url: CONFIG.site.url,
-  description: "I’m an emerging independent market research analyst focused on consumer tech. I study how buyers shortlist products, how retailers influence the final choice and what that means for smartphone brands in India.",
+  description: "Independent smartphone market research by Rishi Parmar — exploring consumer demand, competitive dynamics, and product strategy.",
   ogImage: "/og_image.png",
   navbar: [
     { href: "/", icon: House, label: "Home" },
     { href: "/#research", icon: Library, label: "Research" },
   ],
   contact: {
+    email,
     social: {
+      Email: { name: "Email", url: `mailto:${email}`, icon: Mail, navbar: true },
       X: {
         name: "X",
         url: "https://x.com/RishiDecodes",
