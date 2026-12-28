@@ -2,6 +2,7 @@
 export const prerender = true;
 import Layout from "@/layouts/Layout.astro";
 import { DATA } from "@/data/resume";
+import UniversityEntry from "@/components/UniversityEntry.astro";
 import ResearchReports from "@/components/ResearchReports.astro";
 
 ---
@@ -16,7 +17,7 @@ import ResearchReports from "@/components/ResearchReports.astro";
       <h1 class="text-[1.6rem] leading-tight sm:text-5xl font-semibold tracking-tight text-balance">
         I research why smartphone brands in India launch, price and position the way they do.
       </h1>
-      <p class="text-[0.94rem] leading-normal sm:text-base sm:leading-relaxed text-muted-foreground">Second-year CSE student working towards product management in consumer electronics. My independent work covers Samsung's mid-range portfolio and two years of smartphone launches in India.</p>
+      <p class="text-[0.94rem] leading-normal sm:text-base sm:leading-relaxed text-muted-foreground">I’m an independent smartphone market researcher and computer science student in Vadodara. I’ve tracked 328 launches across nine Android brands and interviewed buyers about how they choose a phone. I use both to understand which features are worth paying for and how brands can make their lineups easier to navigate.</p>
     </header>
     <section id="research" class="space-y-5 scroll-mt-8">
       <div class="flex items-baseline justify-between gap-3 border-t pt-5">
@@ -25,13 +26,22 @@ import ResearchReports from "@/components/ResearchReports.astro";
       </div>
       <ResearchReports />
     </section>
-    <section class="space-y-3">
-      <h2 class="text-xl font-semibold">How I approach a market question</h2>
-      <p>I start with the choices a buyer actually has, including keeping what they own. I compare costs over time, look for competing explanations and spell out what evidence would change my view.</p>
+    <section id="experience" class="space-y-5 border-t pt-5">
+      <h2 class="text-2xl font-semibold tracking-tight">Work experience</h2>
+      <UniversityEntry role="Student Data Management &amp; Enrollment Intern" dates="Aug 2026 – Nov 2026">
+        <p>I worked with the MIS Executive to maintain student records in the university’s ERP system during an academic year with over 1,100 enrolments.</p>
+        <p>I also guided prospective students through course choices and applications, tracked enquiries and analysed why some applicants decided against enrolling.</p>
+      </UniversityEntry>
+    </section>
+    <section id="education" class="space-y-5 border-t pt-5">
+      <h2 class="text-2xl font-semibold tracking-tight">Education</h2>
+      <UniversityEntry role="B.Tech in Computer Science &amp; Engineering" dates="Jul 2025 – Sep 2029 (expected)">
+        <p>CGPA <strong class="text-foreground font-medium">9.48 / 10</strong></p>
+      </UniversityEntry>
     </section>
     <footer id="contact" class="border-t pt-6 space-y-3">
       <h2 class="text-xl font-semibold">Get in touch</h2>
-      <p>Have a consumer tech question or a research idea? Let’s talk.</p>
+      <p>I’m looking for internships in market research, consumer insights and product management. If your team is hiring, I’d love to hear from you.</p>
       <a class="inline-block underline underline-offset-4" href={DATA.contact.social.Email.url}>{DATA.contact.email}</a>
       <div class="flex flex-wrap gap-5">
         <a class="underline underline-offset-4" href={DATA.contact.social.LinkedIn.url}>LinkedIn ↗</a>

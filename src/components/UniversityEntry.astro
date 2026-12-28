@@ -1,0 +1,21 @@
+---
+interface Props {
+  role: string;
+  dates: string;
+}
+const { role, dates } = Astro.props;
+---
+<article class="space-y-3">
+  <div class="flex items-start gap-3 sm:items-center sm:gap-5">
+    <img src="/itm-vocational-university.png" alt="" width="80" height="80"
+      class="size-16 sm:size-20 shrink-0 rounded-lg bg-white object-cover object-[1.5%_center]" loading="lazy" />
+    <div class="space-y-1">
+      <h3 class="text-lg font-semibold leading-tight">{role}</h3>
+      <p class="text-sm">ITM Vocational University · Vadodara</p>
+      <p class="text-sm text-muted-foreground">{dates}</p>
+    </div>
+  </div>
+  <div class="space-y-2 text-foreground/80 leading-relaxed">
+    <slot />
+  </div>
+</article>
