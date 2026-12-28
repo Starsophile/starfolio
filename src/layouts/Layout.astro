@@ -16,7 +16,7 @@ const {
   title,
   description = DATA.description,
   image,
-  canonicalURL = Astro.url.href,
+  canonicalURL = new URL(Astro.url.pathname + Astro.url.search, DATA.url).href,
 } = Astro.props;
 
 const pageTitle = title
@@ -33,6 +33,7 @@ const { baseFontSize } = CONFIG.typography;
 ---
 
 <html
+  class="dark"
   lang={CONFIG.site.locale.split("_")[0]}
   style={`font-size: ${baseFontSize}%;`}
 >
@@ -46,11 +47,7 @@ const { baseFontSize } = CONFIG.typography;
       (function () {
         try {
           var theme = localStorage.getItem("theme");
-          if (
-            theme === "dark" ||
-            (!theme &&
-              window.matchMedia("(prefers-color-scheme: dark)").matches)
-          ) {
+          if (theme !== "light") {
             document.documentElement.classList.add("dark");
           } else {
             document.documentElement.classList.remove("dark");
@@ -108,7 +105,6 @@ const { baseFontSize } = CONFIG.typography;
 
     <!-- Favicon -->
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
-    <link rel="icon" type="image/x-icon" href="/favicon.ico" />
 
     <!-- Primary meta -->
     <title>{pageTitle}</title>

@@ -1,0 +1,73 @@
+---
+export const prerender = true;
+import Layout from "@/layouts/Layout.astro";
+import { DATA } from "@/data/resume";
+import { bands, studyTitle } from "@/data/launch-study";
+const max = Math.max(...bands.flatMap(([, a, b]) => [a, b]));
+---
+<Layout title={studyTitle} description="Rishi Parmar compares 328 smartphone launches across nine brands in India, tracking price bands, OLED availability and storage.">
+  <main class="space-y-10">
+    <a class="text-sm underline underline-offset-4" href="/#research">← {DATA.name}</a>
+    <header class="space-y-4">
+      <p class="text-xs uppercase tracking-widest font-semibold text-sky-800 dark:text-sky-300">India · Product launches</p>
+      <h1 class="text-4xl sm:text-5xl font-semibold tracking-tight">{studyTitle}</h1>
+      <p class="text-muted-foreground">By {DATA.name} · January 2025 to 5 December 2026</p>
+      <p class="text-lg">In 2025, nearly two in three phones I tracked launched below ₹25,000. By 5 December 2026, fewer than half of that year’s launches fell below the same threshold.</p>
+    </header>
+    <section>
+      <h2>Where the new phones went</h2>
+      <p>I counted 164 launches in each period. Below ₹25,000, the count fell from 103 to 81. At ₹25,000 and above, it rose from 61 to 83. The biggest gain came in the ₹25,000–₹40,000 band, with eight additional launches.</p>
+      <figure class="rounded-xl border p-4 sm:p-6">
+        <figcaption class="font-semibold">Launches by price band</figcaption>
+        <div class="flex flex-wrap gap-4 text-sm my-4">
+          <span><i class="bg-slate-400"></i>2025</span>
+          <span><i class="bg-sky-600 dark:bg-sky-300"></i>2026 to 5 Dec</span>
+        </div>
+        {bands.map(([label, first, second]) => (
+          <div class="grid grid-cols-[5.5rem_1fr] items-center border-t py-2 text-sm tabular-nums">
+            <span>{label}</span>
+            <div>
+              {[first, second].map((count, i) => (
+                <div class="flex items-center gap-2 pr-6">
+                  <span class="sr-only">{i ? "2026" : "2025"}</span>
+                  <div class:list={["h-2 shrink-0 rounded-r", i ? "bg-sky-600 dark:bg-sky-300" : "bg-slate-400"]} style={{width: count / max * 100 + "%"}}></div>
+                  {count}
+                </div>
+              ))}
+            </div>
+          </div>
+        ))}
+        <p class="text-xs text-muted-foreground">Source · My manual launch tracker. Each bar counts product variants at their launch price.</p>
+      </figure>
+      <p>The average launch price rose ₹10,320, from ₹29,959 to ₹40,279. A larger share of expensive models can lift that average even if comparable phones keep the same price. The data can’t tell us how much more shoppers paid.</p>
+    </section>
+    <section>
+      <h2>What changed at a fixed budget?</h2>
+      <p>For someone shopping between ₹15,000 and ₹25,000, the number of launches fell by seven. The number with OLED displays fell by 25. OLED went from a feature buyers could expect in most new phones in this band to one they had to look for.</p>
+      <div class="grid grid-cols-2 gap-4 border-y py-5">
+        {[[2025, 37, 44], [2026, 12, 37]].map(([year, oled, total]) => (
+          <div>
+            <div class="text-sm">{year} · OLED share</div>
+            <strong class="block text-3xl text-sky-800 dark:text-sky-300">{(oled / total * 100).toFixed(1)}%</strong>
+            <span class="text-sm">{oled} of {total} launches</span>
+          </div>
+        ))}
+      </div>
+      <p>Below ₹15,000, the share of launches with 4GB RAM and 64GB storage rose from 33.9% to 68.2%. Across both budget bands, counting launches alone understates how much the available features changed.</p>
+    </section>
+    <section>
+      <h2>What I’d test next</h2>
+      <p>For a brand planning a ₹20,000 phone, I’d test whether an OLED screen earns a place on a buyer’s shortlist when the alternative offers more storage at the same price. The launch data shows where OLED became scarce. Buyer interviews and retail sales would help establish whether that scarcity creates an opportunity.</p>
+    </section>
+    <footer class="border-t pt-6 space-y-4 text-sm">
+      <p>I manually tracked Samsung, vivo, OPPO, Realme, Nothing, Motorola, iQOO, Redmi and POCO in India. Each SKU counts once, regardless of units sold. I used launch prices before later discounts and compared calendar 2025 with 2026 through 5 December. Late December launches could change the comparison.</p>
+      <a class="inline-block underline underline-offset-4" href="/research/samsung-india">Read my Samsung India field study →</a>
+    </footer>
+  </main>
+</Layout>
+<style>
+  section > * + * { margin-top: 1rem; }
+  h2 { font-size: 1.45rem; line-height: 1.2; font-weight: 600; letter-spacing: -.025em; }
+  p { line-height: 1.65; }
+  i { display: inline-block; width: .7rem; height: .7rem; margin-right: .4rem; border-radius: 50%; }
+</style>

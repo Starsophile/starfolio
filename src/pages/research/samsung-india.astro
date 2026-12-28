@@ -1,0 +1,68 @@
+---
+export const prerender = true;
+import Layout from "@/layouts/Layout.astro";
+import { DATA } from "@/data/resume";
+
+const lineup = [
+  ["A27 Lite", "Store", "₹10,999–11,999", "Entry model"],
+  ["A27", "Store", "₹18,999–20,999", "Everyday upgrade"],
+  ["A27 Elite", "Store", "₹24,999–29,999", "Design and feel"],
+  ["F27 Lite", "Online", "₹10,999–12,499", "A27 Lite counterpart"],
+  ["F27", "Online", "₹13,999–15,999", "Affordable AMOLED"],
+  ["F27S", "Online", "₹18,999–20,999", "A27 counterpart"],
+  ["F27 Pro", "Online", "₹26,999–29,999", "Performance for price"],
+  ["M27", "Store", "₹32,999–35,999", "Battery endurance"],
+];
+---
+<Layout title="Rethinking Samsung India’s mid-range phones" description="Rishi Parmar’s independent field study of smartphone recommendations in Vadodara and a proposed eight-model portfolio for Samsung India.">
+  <main class="space-y-10">
+    <a class="text-sm underline underline-offset-4" href="/#research">← Rishi Parmar</a>
+    <header class="space-y-4">
+      <p class="text-xs uppercase tracking-widest font-semibold text-teal-800 dark:text-teal-300">Independent field study · Vadodara, India</p>
+      <h1 class="text-4xl sm:text-5xl font-semibold tracking-tight">How could Samsung earn the first recommendation?</h1>
+      <p class="text-muted-foreground">By {DATA.name} · Consumer technology</p>
+      <p class="text-lg">At every store I visited across four retail formats, promoters volunteered Vivo. Samsung came up only when I asked for it. That left me with two questions. Could a salesperson explain which Galaxy to buy in thirty seconds? And would they have a reason to try?</p>
+    </header>
+    <section>
+      <h2>Who makes the shortlist?</h2>
+      <p>In open-ended conversations around Vadodara, one pattern stood out among family buyers. A younger relative might shortlist phones online, while the person paying wanted to hold the device and negotiate in a shop. The promoter could still change the decision after the family had done its research.</p>
+      <p>I compared those conversations with Samsung’s A, M and F ranges. Similar phones at overlapping prices left me asking what a promoter could point to that would make one model the obvious choice.</p>
+    </section>
+    <section class="border-l-2 border-teal-500 pl-5">
+      <h2>Where I changed my mind</h2>
+      <p>I initially suspected Vivo paid more per sale. A conversation with an industry contact challenged that assumption. A phone that sells faster can earn a promoter more over a month even if each sale pays less.</p>
+      <p>I couldn’t verify commission schedules or store-level sales volumes. Sales speed remains a hypothesis, and I left exact incentive payouts out of the recommendation.</p>
+    </section>
+    <section>
+      <h2>Two ways to sell a ₹28,000 phone</h2>
+      <p>At ₹28,000, a shopper could fall within both the proposed A27 Elite and F27 Pro price bands. In a store, I’d put the Elite in their hand and let them judge the finish. Online, I’d give the Pro a listing built around performance comparisons.</p>
+      <p>That split gives each channel a distinct pitch. It also creates a risk. Buyers who research online and purchase in a shop could still struggle to compare models, especially where two names share hardware.</p>
+      <figure class="rounded-xl border p-4 sm:p-6">
+        <figcaption class="font-semibold mb-3">Proposed Samsung India lineup</figcaption>
+        {lineup.map(([name, channel, price, role]) => (
+          <div class="grid grid-cols-[1fr_auto] gap-x-2 border-t py-3 text-sm">
+            <strong>{name}</strong><span class="tabular-nums">{price}</span>
+            <span class="text-muted-foreground">{role}</span>
+            <span class="text-right text-teal-800 dark:text-teal-300">{channel}</span>
+          </div>
+        ))}
+        <p class="text-xs text-muted-foreground">Concept models and indicative retail prices in INR. Samsung has not endorsed this proposal.</p>
+      </figure>
+    </section>
+    <section>
+      <h2>How I’d test the recommendation</h2>
+      <p>I’d start with comparable stores carrying the same phones at the same prices. Give one group a short guide matching each phone to a buyer need. Keep the other group’s usual sales process. Use the same shopper brief in both groups and record which brand comes up first.</p>
+      <p>Then compare conversion and units sold per store, checking stock availability and promotions. If Samsung comes up more often but sales stay flat, I’d revisit the offer before expanding the range. If recommendations barely move, I’d investigate promoter earnings and sales speed directly.</p>
+      <p>For a wider rollout, I’d stagger the everyday models ahead of the festive premium range and recheck memory costs before committing to the entry price.</p>
+    </section>
+    <footer class="border-t pt-6 space-y-4 text-sm">
+      <p class="text-muted-foreground">Based on my eight-chapter Samsung India Mid-Range Portfolio Revamp. The small local interview sample and store observations support exploratory conclusions only. The proposed pilot has yet to run. This work is independent of Samsung.</p>
+      <a href={DATA.contact.social.LinkedIn.url} class="inline-block underline underline-offset-4">Discuss the research on LinkedIn ↗</a>
+    </footer>
+  </main>
+</Layout>
+<style>
+  section > * + * { margin-top: 1rem; }
+  h2 { font-size: 1.45rem; line-height: 1.2; font-weight: 600; letter-spacing: -.025em; }
+  p { line-height: 1.65; }
+</style>

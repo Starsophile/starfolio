@@ -3,9 +3,8 @@ export const CONFIG = {
   // Site Settings
   // ---------------------------------------------------------------------------
   site: {
-    url: "https://alexmercer.dev",
+    url: import.meta.env.PUBLIC_SITE_URL || "https://starsophile.pages.dev",
     locale: "en_US",
-    twitterHandle: "@alexmercer_dev",
   },
 
   // ---------------------------------------------------------------------------
